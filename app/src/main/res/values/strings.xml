@@ -6,4 +6,8 @@
     <string name="users_title">Users</string>
     <string name="no_user">No user yet</string>
     <string name="api_error">Error loading data</string>
+    <string name="error_network">No internet connection</string>
+    <string name="error_server">Server is having trouble right now</string>
+    <string name="error_not_found">Couldn’t find what you requested</string>
+
 </resources>
