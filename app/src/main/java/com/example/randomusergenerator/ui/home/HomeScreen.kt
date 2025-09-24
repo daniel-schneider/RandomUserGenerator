@@ -11,11 +11,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.rememberAsyncImagePainter
+import com.example.randomusergenerator.R
 import com.example.randomusergenerator.data.model.User
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,7 +29,7 @@ fun HomeRoute(
     val state by vm.state.collectAsStateWithLifecycle()
 
     Scaffold(
-        topBar = { CenterAlignedTopAppBar(title = { Text("Random Users") }) }
+        topBar = { CenterAlignedTopAppBar(title = { Text(stringResource(R.string.home_title)) }) }
     ) { padding ->
         HomeScreen(
             state = state,
@@ -70,7 +72,7 @@ fun HomeScreen(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = state.topUser?.fullName ?: "No user yet",
+                        text = state.topUser?.fullName ?: stringResource(R.string.no_user),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
@@ -81,13 +83,13 @@ fun HomeScreen(
                     )
                 }
                 Button(enabled = !state.loadingTop, onClick = onFetchAnother) {
-                    Text(if (state.loadingTop) "..." else "Fetch another")
+                    Text(if (state.loadingTop) stringResource(R.string.loading) else stringResource(R.string.fetch_another))
                 }
             }
         }
 
         // List of 10 users
-        Text("Users", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.users_title), style = MaterialTheme.typography.titleMedium)
         if (state.loadingList) {
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }

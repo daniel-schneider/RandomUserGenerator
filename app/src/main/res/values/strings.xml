@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">RandomUserGenerator</string>
+    <string name="home_title">Random Users</string>
+    <string name="fetch_another">Fetch another</string>
+    <string name="loading">Loading…</string>
+    <string name="users_title">Users</string>
+    <string name="no_user">No user yet</string>
+    <string name="api_error">Error loading data</string>
 </resources>
